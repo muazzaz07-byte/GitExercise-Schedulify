@@ -19,15 +19,12 @@
     margin-right: 20px !important;
 }
 
-/* --- FIXED CSS GRID: 2 ROWS, 3 COLUMNS --- */
-/* --- FIXED CSS GRID: 1 ROW, 6 COLUMNS (SEBARIS & FIT TO SCREEN) --- */
+/* --- FIXED CSS GRID: 1 ROW, 6 COLUMNS (SEBARIS) --- */
 .nav-buttons {
     display: grid !important;
-    grid-template-columns: repeat(6, 1fr) !important; /* DIUBAH: Menggunakan 1fr supaya saiz butang membahagi rata mengikut ruang skrin */
-    max-width: 810px !important;                       /* DITAMBAH: Mengekalkan saiz maksimum asal (6 x 135px) di skrin besar */
-    width: 100% !important;                            /* DITAMBAH: Memastikan grid fleksibel mengikut saiz skrin */
-    grid-template-rows: 42px !important;                
-    gap: 0 10px !important;                             
+    grid-template-columns: repeat(6, 135px) !important; /* 6 Kolum seragam, lebar 135px */
+    grid-template-rows: 42px !important;                /* 1 Baris sahaja */
+    gap: 0 10px !important;                             /* Jarak 10px antara kolum, 0 untuk baris */
     justify-content: end !important;
     align-items: center !important;
 }
@@ -44,21 +41,17 @@
     box-shadow: 0 4px 6px rgba(0,0,0,0.05) !important;
     font-weight: 600 !important;
     
-    /* Menggunakan clamp untuk saiz tulisan yang responsif */
-    font-size: clamp(0.7rem, 1.1vw, 0.8rem) !important;  
-    padding: 4px 6px !important;     /* Memberi sedikit ruang padding atas & bawah */
+    /* FIXED: Prevent bold state from expanding button container boundaries */
+    font-size: 0.8rem !important;  /* Slightly reduced to give breathing room for "Cancel Appointment" */
+    padding: 0 5px !important;     /* Horizontal internal cushion padding guard */
     box-sizing: border-box !important;
     
     text-align: center !important;
-    white-space: normal !important;   /* Membenarkan teks pecah baris */
-    line-height: 1.2 !important;      /* Jarak baris yang selesa bila teks atas/bawah */
-    
-    /* DIUBAH: Menggunakan susunan flex menegak (Column) supaya perkataan tersusun atas & bawah */
+    white-space: nowrap !important;
     display: inline-flex !important;
-    flex-direction: column !important; /* DITAMBAH: Memaksa perkataan panjang pecah ke bawah dengan seimbang */
     align-items: center !important;
     justify-content: center !important;
-    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out !important; 
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out !important;
 }
 
 /* --- THE BLUE ACTIVE STYLE CONSTRAINTS --- */
@@ -88,4 +81,33 @@
     box-shadow: 0 0 6px #ef4444 !important; /* Kesan glow comel */
     display: block !important;           /* Paksa ujudkan elemen walaupun span kosong */
     z-index: 999 !important;             /* Sentiasa duduk lapisan paling atas */
+}
+
+/* ==========================================================================
+   KOD TAMBAHAN: RESPONSIVE UNTUK SKRIN KECIL / SPLIT SCREEN (KEDUDUKAN ATAS BAWAH)
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .navbar {
+        flex-direction: column !important; /* Tukar susunan Logo (atas) dan Butang (bawah) */
+        align-items: center !important;
+        gap: 15px !important;              /* Jarak antara logo dan kelompok butang */
+        padding: 15px 5% !important;
+    }
+
+    .logo {
+        margin-right: 0 !important;        /* Buang margin kanan sebab dah duduk tengah */
+    }
+
+    .nav-buttons {
+        display: flex !important;          /* Tukar dari Grid ke Flexbox untuk fungsi auto-wrap */
+        flex-wrap: wrap !important;        /* Membenarkan butang jatuh ke bawah secara automatik */
+        justify-content: center !important;/* Butang duduk di tengah skrin */
+        gap: 10px !important;              /* Jarak sekata 10px atas, bawah, kiri, kanan */
+        width: 100% !important;
+    }
+
+    .nav-buttons button {
+        width: 135px !important;           /* Kekalkan lebar butang asal 135px */
+        height: 42px !important;           /* Kekalkan tinggi butang asal 42px */
+    }
 }
