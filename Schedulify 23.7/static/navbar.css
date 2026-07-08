@@ -44,15 +44,18 @@
     box-shadow: 0 4px 6px rgba(0,0,0,0.05) !important;
     font-weight: 600 !important;
     
-    /* DIUBAH: Menggunakan clamp supaya saiz tulisan mengecil secara dinamik mengikut saiz skrin */
-    font-size: clamp(0.6rem, 1vw, 0.8rem) !important;  
-    padding: 2px 5px !important;     /* Horizontal & vertical internal cushion padding guard */
+    /* Menggunakan clamp untuk saiz tulisan yang responsif */
+    font-size: clamp(0.7rem, 1.1vw, 0.8rem) !important;  
+    padding: 4px 6px !important;     /* Memberi sedikit ruang padding atas & bawah */
     box-sizing: border-box !important;
     
     text-align: center !important;
-    white-space: normal !important;   /* DIUBAH: Membenarkan tulisan panjang turun ke bawah jika tidak cukup ruang */
-    line-height: 1.1 !important;      /* DITAMBAH: Mengawal jarak antara baris teks yang turun ke bawah supaya rapat & kemas */
+    white-space: normal !important;   /* Membenarkan teks pecah baris */
+    line-height: 1.2 !important;      /* Jarak baris yang selesa bila teks atas/bawah */
+    
+    /* DIUBAH: Menggunakan susunan flex menegak (Column) supaya perkataan tersusun atas & bawah */
     display: inline-flex !important;
+    flex-direction: column !important; /* DITAMBAH: Memaksa perkataan panjang pecah ke bawah dengan seimbang */
     align-items: center !important;
     justify-content: center !important;
     transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out !important; 
