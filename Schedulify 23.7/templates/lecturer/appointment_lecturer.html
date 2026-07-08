@@ -85,7 +85,7 @@
                             
                             <!-- ROW INFO: Mengalir tegak ke bawah secara berasingan (gap: 6px) -->
                             <div style="display: flex !important; flex-direction: column !important; gap: 6px !important; color: #334155 !important; font-weight: 500 !important; font-size: 0.9rem !important; text-align: left !important;">
-                                <span>📍 {{ booking.slot.lecturer.office_location if booking.slot.lecturer.office_location else 'Lecturer Room, Block A (Level 3)' }}</span>    
+                                <span>📍 {{ booking.slot.lecturer.office_location if booking.slot.lecturer.office_location else 'No Office Signed' }}</span>    
                                 <span>📅 {{ booking.appointment_day }} ({{ booking.appointment_date }})</span>
                                 <span>⏰ {{ booking.appointment_time }}</span>
                             </div>
