@@ -44,17 +44,18 @@
     box-shadow: 0 4px 6px rgba(0,0,0,0.05) !important;
     font-weight: 600 !important;
     
-    /* FIXED: Prevent bold state from expanding button container boundaries */
-    font-size: 0.8rem !important;  /* Slightly reduced to give breathing room for "Cancel Appointment" */
-    padding: 0 5px !important;     /* Horizontal internal cushion padding guard */
+    /* DIUBAH: Menggunakan clamp supaya saiz tulisan mengecil secara dinamik mengikut saiz skrin */
+    font-size: clamp(0.6rem, 1vw, 0.8rem) !important;  
+    padding: 2px 5px !important;     /* Horizontal & vertical internal cushion padding guard */
     box-sizing: border-box !important;
     
     text-align: center !important;
-    white-space: nowrap !important;
+    white-space: normal !important;   /* DIUBAH: Membenarkan tulisan panjang turun ke bawah jika tidak cukup ruang */
+    line-height: 1.1 !important;      /* DITAMBAH: Mengawal jarak antara baris teks yang turun ke bawah supaya rapat & kemas */
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out !important; /* Removed transition on width/background properties */
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out !important; 
 }
 
 /* --- THE BLUE ACTIVE STYLE CONSTRAINTS --- */
