@@ -65,3 +65,32 @@
     transform: translateY(-1px) !important;
     box-shadow: 0 6px 12px rgba(0, 74, 173, 0.25) !important;
 }
+
+/* ==========================================================================
+   KOD TAMBAHAN: RESPONSIVE UNTUK LECTURER NAVBAR (ATAS BAWAH SEWAKTU SPLIT SCREEN)
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .navbar {
+        flex-direction: column !important; /* Susun Logo di atas, kelompok butang di bawah */
+        align-items: center !important;
+        gap: 15px !important;              /* Jarak antara logo dan butang */
+        padding: 15px 5% !important;
+    }
+
+    .logo {
+        margin-right: 0 !important;        /* Letakkan logo betul-betul di tengah */
+    }
+
+    .nav-buttons {
+        flex-wrap: wrap !important;        /* Benarkan butang jatuh ke baris baru kalau tak muat */
+        justify-content: center !important;/* Butang sentiasa di tengah skrin */
+        width: 100% !important;
+        gap: 10px !important;              /* Jarak sekata 10px untuk semua arah */
+    }
+
+    .nav-buttons button {
+        /* Mengekalkan padding dan ketinggian asal supaya teks butang lecturer tak terpotong */
+        height: 42px !important;
+        padding: 0 14px !important;
+    }
+}
